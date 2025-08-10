@@ -1,38 +1,174 @@
-.App {
-  text-align: center;
+/* CSS Variables for better maintenance */
+:root {
+  --primary-color: #007bff;
+  --primary-hover: #0056b3;
+  --accent-color: #4CAF50;
+  --accent-hover: #388E3C;
+  --danger-color: #dc3545;
+  --danger-hover: #c82333;
+  --background-gradient: linear-gradient(to right, #89f7fe, #66a6ff);
+  --box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  --container-bg: white;
+  --border-radius-base: 8px;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+/* Base and Layout Styles */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: var(--background-gradient);
   display: flex;
-  flex-direction: column;
-  align-items: center;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
+  align-items: center; 
+  min-height: 100vh;
+  margin: 0;
+}
+
+.App {
+  max-width: 600px;
+  width: 90%;
+  padding: 30px;
+  background-color: var(--container-bg);
+  border-radius: 12px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+  transition: all 0.3s ease;
+  margin: 0 auto;
+  min-height: 200px; 
+}
+
+h1 {
+  font-size: 2.5rem;
+  color: #333;
+  margin-bottom: 25px;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+  transition: color 0.3s;
+  text-align: center;
+  font-weight: 600;
+}
+
+/* Todo Input Section  */
+.todo-input-container {
+  display: flex;
+  align-items: center;
+  gap: 8px; 
+  margin-bottom: 25px;
+  width: 100%;
+  max-width: 100%; 
+  box-sizing: border-box; 
+}
+
+.todo-input-container input {
+  flex: 1;
+  min-width: 0; /* overflow ke liye zaruri hai */
+  padding: 12px 15px;
+  font-size: 1rem;
+  border-radius: var(--border-radius-base);
+  border: 2px solid #ddd;
+  outline: none;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  box-sizing: border-box;
+}
+
+.todo-input-container button {
+  padding: 12px 20px;
+  font-size: 1rem;
+  border-radius: var(--border-radius-base);
+  background-color: var(--primary-color);
+  box-shadow: 0 4px 6px rgba(0, 123, 255, 0.3);
   color: white;
+  cursor: pointer;
+  border: none;
+  transition: all 0.3s ease;
+  white-space: nowrap; 
+  flex-shrink: 0; 
 }
 
-.App-link {
-  color: #61dafb;
+
+.todo-input-container button:hover {
+  background-color: var(--primary-hover);
+  box-shadow: 0 6px 12px rgba(0, 123, 255, 0.4);
+  transform: translateY(-2px);
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+/* Todo List Section */
+ul {
+  list-style: none;
+  padding: 0;
+  margin-top: 25px;
+}
+
+.todo-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #f9f9f9;
+  padding: 15px;
+  margin-bottom: 12px;
+  border-radius: var(--border-radius-base);
+  font-size: 1em;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.todo-item:hover {
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+  transform: translateY(-2px);
+}
+
+.todo-item span {
+  flex: 1;
+  text-align: left;
+  margin-right: 15px;
+  word-break: break-word;
+  font-weight: 500;
+}
+
+.todo-item .edit-input {
+  flex: 1;
+  padding: 10px;
+  font-size: 1em;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  margin-right: 10px;
+}
+
+/* Button Group */
+.todo-item-buttons {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.edit-button,
+.save-button {
+  background-color: var(--accent-color);
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.9em;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.edit-button:hover,
+.save-button:hover {
+  background-color: var(--accent-hover);
+  transform: scale(1.05);
+}
+
+.delete-button {
+  background-color: var(--danger-color);
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 1.2em;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.delete-button:hover {
+  background-color: var(--danger-hover);
+  transform: scale(1.05);
 }
